@@ -94,7 +94,7 @@ npm run dev     # reads ../.data/store.json locally, or Redis when KV_REST_API_*
 npm test        # checks the dashboard math
 ```
 
-Deploy it as a second Vercel project with **Root Directory `web`**. Connect the same Upstash for Redis store and set `DASHBOARD_PASSWORD`; the browser then asks for it (any username). Without that variable the deployed page refuses to load.
+Deploy it as a second Vercel project with **Root Directory `web`**. Connect the same Upstash for Redis store and set `DASHBOARD_PASSWORD`; the browser then asks for it (any username). Without that variable the deployed page refuses to load. Give it its own hostname (e.g. `boligvagt.yourdomain.dev`): the inbound-email subdomain has an MX record, and DNS does not allow the CNAME a Vercel domain needs alongside it.
 
 ## Limits and next steps
 
