@@ -28,3 +28,15 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid 
 .fair { color: var(--muted); border-color: #ccc; }
 .suspicious { color: #b02a2b; border-color: #dc3c3d; }
 .empty { color: var(--muted); padding: 24px 0; text-align: center; }
+.story .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; align-content: start; gap: 6px; }
+.card h3 { margin: 0; font-size: 15px; }
+.card p { margin: 0; color: var(--muted); font-size: 13px; }
+.card strong { font-size: 24px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.card strong span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.card ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.original { color: var(--muted); font-size: 12px; font-style: italic; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; margin: 0; }
+.glossary div { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; color: var(--muted); font-size: 13px; }

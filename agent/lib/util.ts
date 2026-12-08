@@ -69,6 +69,7 @@ export function brief(l: Listing) {
   return {
     id: l.id,
     title: l.title,
+    titleEn: l.titleEn,
     url: l.url,
     address: l.address,
     area: l.area,

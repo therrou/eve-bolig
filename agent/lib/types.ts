@@ -3,6 +3,7 @@ import { z } from "zod";
 /** One rental listing, as extracted from an alert email or sent as JSON. */
 export const ListingInput = z.object({
   title: z.string().describe("Short title, e.g. '3-room apartment in Nørrebro'"),
+  titleEn: z.string().nullable().describe("The title in English (translate Danish; copy it if already English)"),
   url: z.string().nullable().describe("Link to the listing, if present"),
   source: z.string().nullable().describe("Portal or sender, e.g. 'BoligPortal'"),
   address: z.string().nullable(),
@@ -27,6 +28,7 @@ export const ListingImport = ListingInput.partial()
   .extend({ title: z.string().min(1) })
   .transform(
     (r): ListingInput => ({
+      titleEn: null,
       url: null,
       source: null,
       address: null,

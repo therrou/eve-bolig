@@ -3,6 +3,7 @@
 export type Listing = {
   id: string;
   title: string;
+  titleEn?: string | null;
   url: string | null;
   source: string | null;
   area: string | null;
@@ -92,5 +93,23 @@ export function kpis(listings: Listing[], notified: Set<string>, today: string) 
     listingsThisWeek: thisWeek.length,
     medianRentPerM2: median(last30.map((l) => l.rentPerM2!)),
     dealsThisWeek: thisWeek.filter((l) => notified.has(l.id)).length,
+  };
+}
+
+/** Live numbers for the "why this exists" cards, over the last `days` days. */
+export function storyStats(listings: Listing[], notified: Set<string>, today: string, days = 30) {
+  const from = addDays(today, -(days - 1));
+  const recent = listings.filter((l) => l.firstSeenDay >= from && l.firstSeenDay <= today);
+  const flagged = recent.filter((l) => (l.scamFlags?.length ?? 0) > 0 || l.assessment?.verdict === "suspicious");
+  const counts = new Map<string, number>();
+  for (const l of flagged) for (const f of l.scamFlags ?? []) counts.set(f, (counts.get(f) ?? 0) + 1);
+  const priced = recent.filter((l) => l.discountPct != null);
+  return {
+    seen: recent.length,
+    translated: recent.filter((l) => l.titleEn && l.titleEn !== l.title).length,
+    alerted: recent.filter((l) => notified.has(l.id)).length,
+    flagged: flagged.length,
+    topFlags: [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3),
+    abovePct: priced.length ? Math.round((100 * priced.filter((l) => l.discountPct! < 0).length) / priced.length) : null,
   };
 }

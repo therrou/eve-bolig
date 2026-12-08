@@ -16,8 +16,8 @@ export function PriceTrend({ areas, rows }: { areas: string[]; rows: Record<stri
       <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
         {GRID}
         <XAxis dataKey="week" tickFormatter={shortDate} {...AXIS} />
-        <YAxis unit=" kr" width={64} domain={["dataMin - 20", "dataMax + 20"]} allowDecimals={false} {...AXIS} />
-        <Tooltip labelFormatter={(w) => `Week of ${shortDate(String(w))}`} formatter={(v) => [`${v} kr/m²`]} />
+        <YAxis unit=" DKK" width={64} domain={["dataMin - 20", "dataMax + 20"]} allowDecimals={false} {...AXIS} />
+        <Tooltip labelFormatter={(w) => `Week of ${shortDate(String(w))}`} formatter={(v) => [`${v} DKK/m²`]} />
         <Legend formatter={(name) => <span style={{ color: "#191919" }}>{name}</span>} />
         {areas.map((a, i) => (
           <Line key={a} dataKey={a} stroke={SERIES[i]} strokeWidth={2} dot={{ r: 4 }} connectNulls />
