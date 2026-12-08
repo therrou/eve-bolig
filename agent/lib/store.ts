@@ -146,5 +146,6 @@ export const KEYS = {
   notified: "bv:notified",
   prefs: "bv:prefs",
   digestSent: (date: string) => `bv:digest:${date}`,
+  voice: (date: string, n: number) => `bv:voice:${date}:${n}`,
   lock: "bv:lock:pipeline",
 };

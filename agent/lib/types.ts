@@ -83,6 +83,9 @@ export const Preferences = z.object({
     .number()
     .nullable()
     .describe("Fallback DKK/m² used before enough listings have been seen to compute a median"),
+  voiceAlerts: z
+    .boolean()
+    .describe("Opt-in: send an ElevenLabs voice note on Telegram for exceptional deals (max 3/day)"),
 });
 export type Preferences = z.infer<typeof Preferences>;
 
@@ -97,6 +100,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   needsPets: false,
   alertThreshold: 70,
   referenceRentPerM2: null,
+  voiceAlerts: false,
 };
 
 /** An alert email (or JSON batch) waiting to be processed. */

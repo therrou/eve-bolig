@@ -2,7 +2,8 @@ import { dealEmail, digestEmail, sendEmail } from "./email";
 import { topForDay } from "./pipeline";
 import { KEYS, store } from "./store";
 import type { Listing } from "./types";
-import { brief, copenhagenDay } from "./util";
+import { brief, copenhagenDay, getPreferences } from "./util";
+import { voiceAlerts } from "./voice";
 
 /** Starts an agent session in the user's Telegram chat with this prompt. */
 export type TelegramSend = (prompt: string) => Promise<unknown>;
@@ -38,7 +39,8 @@ export async function notifyDeals(deals: Listing[], telegram: TelegramSend | nul
   }
 
   if (emailed || telegramSent) for (const d of deals) await store.sadd(KEYS.notified, d.id);
-  return { emailed, telegram: telegramSent };
+  const voice = telegram ? await voiceAlerts(deals, await getPreferences()) : 0;
+  return { emailed, telegram: telegramSent, voice };
 }
 
 /** Sends the daily top-10 digest once per day. */

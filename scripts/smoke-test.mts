@@ -5,6 +5,7 @@ import { enqueue, processInbox, topForDay } from "../agent/lib/pipeline";
 import { notifyDeals, sendDailyDigest } from "../agent/lib/notify";
 import { savePreferences, copenhagenDay, emailLinks } from "../agent/lib/util";
 import assert from "node:assert/strict";
+import { isJackpot, voiceScript } from "../agent/lib/voice";
 import { DEFAULT_PREFERENCES, ListingImport } from "../agent/lib/types";
 
 const sample = JSON.parse(readFileSync(new URL("./sample-listings.json", import.meta.url), "utf8"));
@@ -36,3 +37,13 @@ await processInbox({ extract: async () => [], forward: async (i) => void forward
 assert.deepEqual(forwarded, ["Confirm your account"]);
 assert.deepEqual(emailLinks("see https://a.example/x.", '<a href="https://portal.example/c?t=1&amp;u=2">x</a><a href="mailto:a@b">m</a><a href="https://x.example/logo.png">'), ["https://portal.example/c?t=1&u=2", "https://a.example/x"]);
 console.log("non-listing forwarding: ok");
+
+// Voice notes: only opted-in, exceptional, clean deals.
+const jp = { id: "j", title: "t", rooms: 3, area: "Nørrebro", sizeM2: 72, rentDkk: 9800, discountPct: 31, score: 93, matchesPreferences: true, scamFlags: [], availableFrom: "2027-03-01" } as any;
+const on = { ...DEFAULT_PREFERENCES, voiceAlerts: true };
+assert.equal(isJackpot(jp, DEFAULT_PREFERENCES), false); // opt-in
+assert.equal(isJackpot(jp, on), true);
+assert.equal(isJackpot({ ...jp, scamFlags: ["x"] }, on), false);
+assert.equal(isJackpot({ ...jp, discountPct: 10 }, on), false);
+assert.equal(voiceScript(jp), "Heads up! An exceptional rental just came in: a 3-room apartment in Nørrebro, 72 square meters, for 9,800 kroner a month. That's about 31 percent under the area median. Available from 1 March. The link is in the chat. Good ones go fast!");
+console.log("voice: ok");
