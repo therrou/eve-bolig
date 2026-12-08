@@ -1,0 +1,19 @@
+node_modules
+.env*
+!.env.example
+.eve
+.vercel
+.next
+.output
+.nitro
+dist
+.DS_Store
+*.tsbuildinfo
+.data/
+.smoke/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+graft/
+.claude/settings.local.json
+.ignore

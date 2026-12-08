@@ -1,0 +1,14 @@
+From: Saved search <alerts@example.com>
+Subject: 2 new homes match your search "Nørrebro under 13.000"
+
+New homes matching your search:
+
+3-room apartment, Jagtvej (example), 2200 København N
+Rent: 11.900 kr./month + aconto 800 kr. · 74 m² · 3 rooms
+Available from 01-02-2027 · Unlimited lease · Deposit: 35.700 kr.
+See the home: https://example.com/listing/a-123
+
+2-room apartment, Nørrebrogade (example), 2200 København N
+Rent: 9.950 kr./month · 52 m² · 2 rooms
+Available from 15-01-2027 · Time-limited (24 months)
+See the home: https://example.com/listing/b-456
