@@ -75,7 +75,7 @@ export async function voiceAlerts(deals: Listing[], prefs: Preferences) {
     for (let i = 1; i <= MAX_PER_DAY && !slot; i++) slot = await store.setOnce(KEYS.voice(copenhagenDay(), i), l.id, 60 * 60 * 48);
     if (!slot) break;
     try {
-      await sendVoiceNote(voiceScript(l), `🚨 ${l.title}${l.url ? `\n${l.url}` : ""}`);
+      await sendVoiceNote(voiceScript(l), `🚨 ${l.titleEn || l.title}${l.url ? `\n${l.url}` : ""}`);
       sent++;
     } catch (err) {
       console.error("[boligvagt] voice alert failed", l.id, err);

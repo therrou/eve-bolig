@@ -62,7 +62,7 @@ function card(l: Listing, rank?: number): string {
       l.discountPct != null ? ` · ${l.discountPct >= 0 ? l.discountPct + "% below" : -l.discountPct + "% above"} area median` : ""
     }</div>
     <div style="font-size:16px;font-weight:600;margin:4px 0">${
-      l.url ? `<a href="${esc(l.url)}" style="color:#0b57d0;text-decoration:none">${esc(l.title)}</a>` : esc(l.title)
+      l.url ? `<a href="${esc(l.url)}" style="color:#0b57d0;text-decoration:none">${esc(l.titleEn || l.title)}</a>` : esc(l.titleEn || l.title)
     }</div>
     <div style="font-size:14px;color:#333">${esc(line(l))}</div>
     ${l.assessment ? `<p style="font-size:14px;color:#333;margin:8px 0 0">${esc(l.assessment.summary)}</p>` : ""}
@@ -85,14 +85,14 @@ function wrap(title: string, intro: string, body: string): string {
 
 function textList(ls: Listing[]): string {
   return ls
-    .map((l, i) => `${i + 1}. ${l.title} (score ${l.score})\n   ${line(l)}\n   ${l.url ?? ""}`)
+    .map((l, i) => `${i + 1}. ${l.titleEn || l.title} (score ${l.score})\n   ${line(l)}\n   ${l.url ?? ""}`)
     .join("\n\n");
 }
 
 export function dealEmail(deals: Listing[]) {
   const subject =
     deals.length === 1
-      ? `🏠 New deal: ${deals[0]!.title} – ${dkk(deals[0]!.rentDkk)}`
+      ? `🏠 New deal: ${deals[0]!.titleEn || deals[0]!.title} – ${dkk(deals[0]!.rentDkk)}`
       : `🏠 ${deals.length} new housing deals`;
   return {
     subject,
